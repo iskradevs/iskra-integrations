@@ -1,0 +1,30 @@
+{
+  "name": "@iskradevs/pi-iskra",
+  "version": "0.1.0",
+  "description": "Iskra model provider for Pi",
+  "homepage": "https://github.com/iskradevs/iskra-integrations#pi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iskradevs/iskra-integrations.git",
+    "directory": "pi"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "iskra",
+    "provider"
+  ],
+  "files": [
+    "models.json",
+    "index.js"
+  ],
+  "pi": {
+    "extensions": [
+      "./index.js"
+    ]
+  }
+}

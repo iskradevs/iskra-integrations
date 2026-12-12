@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.iskradevs/iskra",
+  "title": "Iskra (Искра)",
+  "description": "Ask Iskra to review a diff, explain errors, or work with connected files and skills.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/iskradevs/iskra-integrations",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "websiteUrl": "https://iskrabot.ru/help/api-keys/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://cloud.iskrabot.ru/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {api_key}",
+          "variables": {
+            "api_key": {
+              "description": "Enter only the Iskra API key with chat:run, without the Bearer prefix.",
+              "isRequired": true,
+              "isSecret": true,
+              "format": "string"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

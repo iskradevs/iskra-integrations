@@ -1,0 +1,6 @@
+{
+  "name": "iskra-integrations",
+  "private": true,
+  "pi": { "extensions": ["./pi/index.js"] },
+  "scripts": { "test": "node --test test/integrations.test.mjs" }
+}

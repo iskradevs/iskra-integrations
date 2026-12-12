@@ -1,0 +1,4 @@
+[mcp_servers.iskra]
+url = "https://cloud.iskrabot.ru/mcp"
+bearer_token_env_var = "ISKRA_MCP_KEY"
+enabled_tools = ["openAIChatCompletions"]

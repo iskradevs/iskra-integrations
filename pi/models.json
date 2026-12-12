@@ -1,0 +1,30 @@
+{
+  "providers": {
+    "iskra": {
+      "name": "Iskra",
+      "baseUrl": "https://cloud.iskrabot.ru/api/openai/v1",
+      "api": "openai-completions",
+      "apiKey": "$ISKRA_API_KEY",
+      "models": [
+        {
+          "id": "iskra-llm-fast",
+          "name": "Iskra Fast",
+          "contextWindow": 32768,
+          "maxTokens": 4096
+        },
+        {
+          "id": "iskra-llm-balanced",
+          "name": "Iskra Balanced",
+          "contextWindow": 32768,
+          "maxTokens": 4096
+        },
+        {
+          "id": "iskra-llm-powerful",
+          "name": "Iskra Powerful",
+          "contextWindow": 32768,
+          "maxTokens": 4096
+        }
+      ]
+    }
+  }
+}

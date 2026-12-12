@@ -1,0 +1,37 @@
+{
+  "providers": {
+    "iskra": {
+      "name": "Iskra",
+      "env": [
+        "ISKRA_API_KEY"
+      ],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://cloud.iskrabot.ru/api/openai/v1"
+      },
+      "models": {
+        "iskra-llm-fast": {
+          "name": "Iskra Fast",
+          "limit": {
+            "context": 32768,
+            "output": 4096
+          }
+        },
+        "iskra-llm-balanced": {
+          "name": "Iskra Balanced",
+          "limit": {
+            "context": 32768,
+            "output": 4096
+          }
+        },
+        "iskra-llm-powerful": {
+          "name": "Iskra Powerful",
+          "limit": {
+            "context": 32768,
+            "output": 4096
+          }
+        }
+      }
+    }
+  }
+}

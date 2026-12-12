@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "iskra": {
+      "type": "http",
+      "url": "https://cloud.iskrabot.ru/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ISKRA_MCP_KEY}"
+      }
+    }
+  }
+}
