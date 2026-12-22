@@ -32,7 +32,15 @@ crush run --model iskra/iskra-llm-balanced --small-model iskra/iskra-llm-fast "�
 
 **OpenCode 2.x**
 
-Добавьте запись `providers.iskra` из [opencode/opencode.json](opencode/opencode.json) в `~/.config/opencode/opencode.json`. Сохраните остальные записи. Для проверки выполните `opencode run --standalone --model iskra/iskra-llm-balanced "Ответь ОК без инструментов"`. Чтобы отключить Искру, смените провайдера и удалите добавленную запись.
+Перенесите только запись `providers.iskra` из [opencode/opencode.json](opencode/opencode.json) в `~/.config/opencode/opencode.json`. Сохраните остальные настройки. Чтобы отключить Искру, смените провайдера и удалите добавленную запись.
+
+Для кода рекомендуем **Iskra Powerful**. У неё больше места для истории диалога и лучший результат в [сравнении на двух синтетических задачах](https://github.com/sanioka/iskra-integrations/blob/b0f47540867f065bf913d888dd903dd69a3cdb23/opencode/202612-opencode-integration-improvements/report/opencode-iskra-report.md). Длинная история может увеличить расход МТ. Эта команда выбирает Powerful только на один запуск.
+
+```sh
+opencode run --standalone --model iskra/iskra-llm-powerful "Ответь ОК без инструментов"
+```
+
+OpenCode выделяет на вход 131 072 токена для Powerful и 32 768 для Fast и Balanced. Для всех трёх моделей он передаёт в `max_tokens` лимит ответа в 16 384 токена. При стандартных настройках [сжатие истории](https://opencode.ai/docs/compaction/) начинается примерно на 111 тысячах токенов у Powerful и 17 тысячах у Fast и Balanced. Пример сохраняет ваши настройки сжатия. Значение `limit.context` в миллион токенов не гарантирует, что сервер примет такой запрос.
 
 **Pi**
 
@@ -43,7 +51,7 @@ pi --model iskra/iskra-llm-balanced
 
 Для удаления выполните `pi remove git:github.com/iskradevs/iskra-integrations@v0.1.0`. Для установки без расширения достаточно перенести `providers.iskra` из [pi/models.json](pi/models.json) в `~/.pi/agent/models.json`. Удалите эту запись для отключения.
 
-Во всех трёх клиентах доступны `iskra-llm-fast`, `iskra-llm-balanced` и `iskra-llm-powerful`. Клиенты настроены на окно 32 768 токенов, из них до 4 096 на ответ. Фактические ограничения зависят от маршрута. [Подробнее об API](README.md#provider-reference).
+Во всех трёх клиентах доступны `iskra-llm-fast`, `iskra-llm-balanced` и `iskra-llm-powerful`. В Crush и Pi окно составляет 32 768 токенов, из них до 4 096 на ответ. Фактические ограничения зависят от маршрута. [Подробнее об API](README.md#provider-reference).
 
 ## Второе ревью в Codex и Claude Code
 
@@ -61,4 +69,4 @@ pi --model iskra/iskra-llm-balanced
 
 Скопируйте [учебные файлы](test/fixture) в пустой каталог. Сначала `python3 -B test_calc.py` завершится с ошибкой. Попросите клиента исправить только оператор в `calc.py` и повторить команду. Ожидается `ADD_TEST_OK`. Проверьте, что `test_calc.py` и `keep.txt` остались прежними.
 
-На этом примере прошли проверку Crush 1.0.0, OpenCode 2.5.1 и Pi 1.10.0 с Balanced. Ревью проверено прямым вызовом MCP. [Условия проверки](README.md#verification).
+До обновления лимитов этот пример прошли Crush 1.0.0, OpenCode 2.5.1 и Pi 1.10.0 с Balanced. С новой конфигурацией проверили поля запросов и сжатие истории в OpenCode 2.5.1, 2.6.6 и 2.6.7 на локальном имитаторе API. Отдельно проверили `max_tokens` на API Искры. [Условия проверки](README.md#verification).

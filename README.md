@@ -26,7 +26,13 @@ crush run --model iskra/iskra-llm-balanced --small-model iskra/iskra-llm-fast "R
 
 ## OpenCode
 
-Merge the `providers.iskra` entry from [opencode/opencode.json](opencode/opencode.json) into your OpenCode **2.x** configuration, normally `~/.config/opencode/opencode.json`. Preserve the other entries. Try `opencode run --standalone --model iskra/iskra-llm-balanced "Reply with OK without using any tools."`. To remove, select another provider and delete the added entry. Older versions can use a different configuration format.
+Merge only `providers.iskra` from [opencode/opencode.json](opencode/opencode.json) into your OpenCode **2.x** configuration, normally `~/.config/opencode/opencode.json`. Keep your other providers and settings. To remove Iskra, select another provider and delete the added entry.
+
+We recommend **Iskra Powerful** for coding. It has the largest [input budget](#provider-reference) and did best in a [community test on two synthetic tasks](https://github.com/sanioka/iskra-integrations/blob/b0f47540867f065bf913d888dd903dd69a3cdb23/opencode/202612-opencode-integration-improvements/report/opencode-iskra-report.md). Longer histories can cost more MT. Try it without changing your default model.
+
+```sh
+opencode run --standalone --model iskra/iskra-llm-powerful "Reply with OK without using any tools."
+```
 
 ## Pi
 
@@ -63,15 +69,17 @@ Expected finding — line 2 now subtracts. `add(2, 3)` returns −1 instead of 5
 
 ## Provider reference
 
-The coding presets released on 2026-12-12 use the OpenAI-compatible Chat Completions endpoint under `https://cloud.iskrabot.ru/api/openai/v1`. Authenticate with an Iskra bearer key. Check `GET /models` on your deployment before using `POST /chat/completions`.
+The coding presets use the OpenAI-compatible Chat Completions endpoint under `https://cloud.iskrabot.ru/api/openai/v1`. Authenticate with an Iskra bearer key. Check `GET /models` on your deployment before using `POST /chat/completions`.
 
-| Selector | API model ID | Client context budget | Client output budget |
+| Selector | API model ID | OpenCode input tokens | OpenCode output tokens |
 | --- | --- | ---: | ---: |
-| Iskra Fast | `iskra-llm-fast` | 32,768 | 4,096 |
-| Iskra Balanced | `iskra-llm-balanced` | 32,768 | 4,096 |
-| Iskra Powerful | `iskra-llm-powerful` | 32,768 | 4,096 |
+| Iskra Fast | `iskra-llm-fast` | 32,768 | 16,384 |
+| Iskra Balanced | `iskra-llm-balanced` | 32,768 | 16,384 |
+| Iskra Powerful | `iskra-llm-powerful` | 131,072 | 16,384 |
 
-These are host-specific routing profiles. The underlying model can change with deployment and availability. The budgets are client settings, including an output allowance within the context window. Actual server limits can vary. The profiles expose a hosted text API and supply no model weights.
+OpenCode sends the output limit as `max_tokens`. Its [automatic compaction](https://opencode.ai/docs/compaction/) reserves part of the input budget as a buffer. With default settings, OpenCode starts summarizing history at about 111,000 tokens for Powerful and 17,000 for Fast and Balanced. The snippet preserves your global compaction settings. The declared `limit.context` of 1,000,000 does not guarantee that the server will accept a request that large.
+
+Crush and Pi use a 32,768-token window including up to 4,096 output tokens. All budgets are client settings. Server limits and the underlying model can vary by deployment and availability. The profiles expose a hosted text API and supply no model weights.
 
 - The client sends conversation content and tool results to Iskra. It controls local edits, commands and approvals. The raw route bypasses Iskra's agent workflow and skills. Only send code you may share with the service.
 - The API forwards client tools, tool results, temperature, top-p and stream options. It supports SSE, text and JSON object mode. JSON Schema output is unsupported. The presets expose no top-k or guaranteed reasoning controls.
@@ -84,4 +92,6 @@ Run `npm test` with Node.js 22+ at the repo root. The configuration tests use no
 
 For a live coding check, copy [test/fixture](test/fixture) to an empty directory outside this checkout. `python3 -B test_calc.py` should fail initially. Ask the client to fix only the operator in `calc.py` and run that command again. Verify `ADD_TEST_OK`, the single change to `return a + b`, and unchanged `keep.txt` and `test_calc.py`.
 
-We ran this sample with Crush 1.0.0, OpenCode 2.5.1 and Pi 1.10.0 on macOS using Balanced. An isolated local relay forwarded requests to Iskra and kept the real key out of the test clients. Each client fixed the operator and ran the test. Each of the three routes also returned a function call in a separate API check. The MCP review was verified directly against the remote. These checks cover one synthetic example. They do not measure performance on real projects.
+We checked the updated OpenCode preset on Linux with versions 2.5.1, 2.6.6 and 2.6.7. A local mock server captured the request fields and simulated token usage to trigger compaction. A separate live Iskra API check confirmed that `max_tokens` limited the response.
+
+Before the OpenCode budget update, we ran the coding sample with Crush 1.0.0, OpenCode 2.5.1 and Pi 1.10.0 on macOS using Balanced. An isolated local relay forwarded requests to Iskra and kept the real key out of the test clients. Each client fixed the operator and ran the test. Each of the three routes also returned a function call in a separate API check. The MCP review was verified directly against the remote. These checks cover one synthetic example. They do not measure performance on real projects.
