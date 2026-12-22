@@ -16,12 +16,24 @@ test('Crush plugin declares only the three client routes and uses an environment
 })
 
 test('OpenCode 2 exposes only tool-capable Iskra routes', () => {
-  const {providers: {iskra}} = config('opencode/opencode.json')
+  const snippet = config('opencode/opencode.json')
+  assert.deepEqual(Object.keys(snippet), ['providers'])
+  const {iskra} = snippet.providers
   assert.deepEqual(Object.keys(iskra.models).sort(), names)
   assert.equal(iskra.settings.baseURL, url)
   assert.equal(iskra.package, '@opencode/ai/providers/openai-compatible')
   assert.deepEqual(iskra.env, [key])
   assert.equal(iskra.settings.apiKey, undefined)
+})
+
+test('OpenCode uses the Iskra output field and an explicit input budget per route', () => {
+  const {providers: {iskra}} = config('opencode/opencode.json')
+  assert.equal(iskra.compatibility?.maxTokensField, 'max_tokens')
+  for (const id of names) {
+    const input = id === 'iskra-llm-powerful' ? 131072 : 32768
+    const {limit} = iskra.models[id]
+    assert.deepEqual(limit, {context: 1000000, input, output: 16384}, id)
+  }
 })
 
 test('Pi extension registers the same provider as the standalone configuration', async () => {

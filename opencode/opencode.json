@@ -9,26 +9,32 @@
       "settings": {
         "baseURL": "https://cloud.iskrabot.ru/api/openai/v1"
       },
+      "compatibility": {
+        "maxTokensField": "max_tokens"
+      },
       "models": {
         "iskra-llm-fast": {
           "name": "Iskra Fast",
           "limit": {
-            "context": 32768,
-            "output": 4096
+            "context": 1000000,
+            "input": 32768,
+            "output": 16384
           }
         },
         "iskra-llm-balanced": {
           "name": "Iskra Balanced",
           "limit": {
-            "context": 32768,
-            "output": 4096
+            "context": 1000000,
+            "input": 32768,
+            "output": 16384
           }
         },
         "iskra-llm-powerful": {
           "name": "Iskra Powerful",
           "limit": {
-            "context": 32768,
-            "output": 4096
+            "context": 1000000,
+            "input": 131072,
+            "output": 16384
           }
         }
       }
