@@ -51,9 +51,11 @@ test('Pi extension registers the same provider as the standalone configuration',
   assert.equal(id, 'iskra')
   assert.deepEqual(registered, settings)
   assert.deepEqual(models.map(m => m.id), source.map(m => m.id))
+  for (const model of source) assert.equal(model.compat?.maxTokensField, 'max_tokens', model.id)
   for (const model of models) {
     assert.deepEqual(model.input, ['text'])
     assert.equal(model.reasoning, false)
+    assert.equal(model.compat?.maxTokensField, 'max_tokens', model.id)
     assert.match(model.label, /MT/)
     for (const field of ['input','output','cacheRead','cacheWrite'])
       assert.equal(typeof model.cost[field], 'number')

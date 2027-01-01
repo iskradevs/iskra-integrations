@@ -1,7 +1,7 @@
 {
   "name": "@iskradevs/pi-iskra",
   "version": "0.1.0",
-  "description": "Iskra model provider for Pi",
+  "description": "Use Iskra Fast, Balanced and Powerful with Pi’s local coding tools and your Iskra subscription.",
   "homepage": "https://github.com/iskradevs/iskra-integrations#pi",
   "repository": {
     "type": "git",
@@ -15,6 +15,7 @@
   "type": "module",
   "keywords": [
     "pi-package",
+    "pi-extension",
     "iskra",
     "provider"
   ],
@@ -25,6 +26,7 @@
   "pi": {
     "extensions": [
       "./index.js"
-    ]
+    ],
+    "image": "https://raw.githubusercontent.com/iskradevs/iskra-integrations/main/pi/preview.png"
   }
 }
