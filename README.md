@@ -48,12 +48,13 @@ To remove, run `pi remove git:github.com/iskradevs/iskra-integrations@v0.1.0`. F
 
 Keep your current model in OpenCode, Pi or Crush. For a second opinion, run `iskra-review` yourself in a separate trusted terminal. This is a standalone command. It adds no client tools or slash commands.
 
-Install with Node.js 22+ on macOS or Linux. From a trusted clone of this repository, with `$HOME/.local/bin` on your `PATH`, run
+On macOS or Linux with Node.js 22+, run this command from a trusted directory. npm downloads a [pinned revision](https://github.com/iskradevs/iskra-integrations/tree/a087d52fbc63d12ccc6b0eba694d48ffa0ae6563) from GitHub. No clone or npm login is required.
 
 ```sh
-npm install --global --prefix "$HOME/.local" --ignore-scripts --install-links .
-iskra-review --help
+npm i -g --prefix "$HOME/.local" --allow-remote=root --ignore-scripts https://github.com/iskradevs/iskra-integrations/archive/a087d52fbc63d12ccc6b0eba694d48ffa0ae6563.tar.gz
 ```
+
+Run `iskra-review --help` to check the installation. If your shell cannot find the command, add `$HOME/.local/bin` to `PATH`. To uninstall, run `npm uninstall -g --prefix "$HOME/.local" --ignore-scripts iskra-integrations`.
 
 Create a personal key with only `chat:run`. Supply `ISKRA_REVIEW_KEY` to the review command through your secret manager. Keep it out of the coding client's environment. From the project you are working on, choose a question or a patch.
 
@@ -62,7 +63,7 @@ printf '%s\n' 'When should I invalidate this cache?' | iskra-review
 git diff --no-color --no-ext-diff --no-textconv -- src/cache.ts | iskra-review
 ```
 
-The command reads up to 64 KiB of UTF-8 on standard input. It rejects invalid text, terminal controls and invisible formatting characters. Check the full preview for secrets. Type the four digits shown after the preview and press Enter to send the displayed message to `iskra-agent` on `cloud.iskrabot.ru`. Press Enter alone to cancel. A controlling terminal is required.
+The command reads up to 64 KiB of UTF-8 without a BOM on standard input. It rejects invalid text, terminal controls and invisible formatting characters. Check the full preview for secrets. Type the four digits shown after the preview and press Enter to send the displayed message to `iskra-agent` on `cloud.iskrabot.ru`. Press Enter alone to cancel. A controlling terminal is required.
 
 Each approval starts a separate conversation, can cost MT and stores the message and reply indefinitely under **Chats → ⋯ → API requests**. The agent can use server resources within its permissions. The CLI only sends the displayed instruction and your input. It prints the answer and never applies changes or continues the conversation. After four minutes or a connection failure, check the history before trying again. A new invocation can incur another charge.
 
