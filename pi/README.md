@@ -1,13 +1,32 @@
 # Iskra for Pi
 
-Select Iskra Fast, Balanced or Powerful in Pi. Pi controls local tool execution. Prompts and tool results go to Iskra.
+Use your Iskra subscription to work on code in Pi. Choose Fast, Balanced or Powerful. Pi runs tools locally and controls file edits and commands. Iskra receives the conversation and tool results.
 
-1. Create a key with `chat:run` and `llm:raw` in [Iskra](https://iskrabot.ru/help/api-keys/). Supply it as `ISKRA_API_KEY` from your secret manager.
-2. Run `pi install npm:@iskradevs/pi-iskra@0.1.0`.
-3. Start `pi --model iskra/iskra-llm-balanced`.
+## Setup
 
-Iskra bills in MT. Pi requires numerical USD costs. The displayed $0 means there is no USD estimate and usage may consume your balance.
+1. [Create an Iskra API key](https://iskrabot.ru/help/api-keys/) with `chat:run` and `llm:raw`. Your workspace must allow raw model access.
+2. Make `ISKRA_API_KEY` available to Pi from your secret manager. Keep the key out of your repository.
+3. Install the package and check the available routes.
 
-Remove with `pi remove npm:@iskradevs/pi-iskra@0.1.0`. Revoke the key in Iskra to stop future requests.
+```sh
+pi install npm:@iskradevs/pi-iskra
+pi --list-models iskra
+```
 
-[Setup from GitHub, model IDs and client limits](https://github.com/iskradevs/iskra-integrations#pi)
+If you installed the [GitHub package](https://github.com/iskradevs/iskra-integrations#pi) or added `providers.iskra` to `models.json`, remove that configuration before installing the npm package.
+
+## Start a session
+
+```sh
+pi --model iskra/iskra-llm-powerful
+```
+
+Use `/model` to switch routes. The other IDs are `iskra/iskra-llm-fast` and `iskra/iskra-llm-balanced`. All three support text and Pi's tools. Each uses a 32,768-token window with up to 4,096 tokens for a reply.
+
+**Iskra charges in MT.** Pi's $0 estimate means there is no fixed USD token price. Requests can still use your balance. Raw model access bypasses Iskra's server-side agent, skills and memory.
+
+## Remove
+
+Run `pi remove npm:@iskradevs/pi-iskra`. Revoke the API key in Iskra if you no longer need it.
+
+[Report an issue](https://github.com/iskradevs/iskra-integrations/issues) with your Pi version and model ID. Please omit credentials and private code.

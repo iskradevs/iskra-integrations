@@ -46,11 +46,12 @@ OpenCode выделяет на вход 131 072 токена для Powerful и 
 **Pi**
 
 ```sh
-pi install git:github.com/iskradevs/iskra-integrations@v0.1.0
+pi install git:github.com/iskradevs/iskra-integrations@d84dabfca1c4b099720c2ef5fc93798eb419d0a1
+pi --list-models iskra
 pi --model iskra/iskra-llm-balanced
 ```
 
-Для удаления выполните `pi remove git:github.com/iskradevs/iskra-integrations@v0.1.0`. Для установки без расширения достаточно перенести `providers.iskra` из [pi/models.json](pi/models.json) в `~/.pi/agent/models.json`. Удалите эту запись для отключения.
+Для удаления выполните `pi remove git:github.com/iskradevs/iskra-integrations@d84dabfca1c4b099720c2ef5fc93798eb419d0a1`. Для установки без расширения достаточно перенести `providers.iskra` из [pi/models.json](pi/models.json) в `~/.pi/agent/models.json`. Удалите эту запись для отключения.
 
 Во всех трёх клиентах доступны `iskra-llm-fast`, `iskra-llm-balanced` и `iskra-llm-powerful`. В Crush и Pi окно составляет 32 768 токенов, из них до 4 096 на ответ. Фактические ограничения зависят от маршрута. [Подробнее об API](README.md#provider-reference).
 

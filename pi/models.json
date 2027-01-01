@@ -10,19 +10,22 @@
           "id": "iskra-llm-fast",
           "name": "Iskra Fast",
           "contextWindow": 32768,
-          "maxTokens": 4096
+          "maxTokens": 4096,
+          "compat": { "maxTokensField": "max_tokens" }
         },
         {
           "id": "iskra-llm-balanced",
           "name": "Iskra Balanced",
           "contextWindow": 32768,
-          "maxTokens": 4096
+          "maxTokens": 4096,
+          "compat": { "maxTokensField": "max_tokens" }
         },
         {
           "id": "iskra-llm-powerful",
           "name": "Iskra Powerful",
           "contextWindow": 32768,
-          "maxTokens": 4096
+          "maxTokens": 4096,
+          "compat": { "maxTokensField": "max_tokens" }
         }
       ]
     }
