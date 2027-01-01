@@ -38,11 +38,12 @@ opencode run --standalone --model iskra/iskra-llm-powerful "Reply with OK withou
 ## Pi
 
 ```sh
-pi install git:github.com/iskradevs/iskra-integrations@v0.1.0
+pi install git:github.com/iskradevs/iskra-integrations@d84dabfca1c4b099720c2ef5fc93798eb419d0a1
+pi --list-models iskra
 pi --model iskra/iskra-llm-balanced
 ```
 
-To remove, run `pi remove git:github.com/iskradevs/iskra-integrations@v0.1.0`. For a configuration-only setup, merge [pi/models.json](pi/models.json) into `~/.pi/agent/models.json` instead of installing the package. Remove `providers.iskra` to undo that setup.
+To remove, run `pi remove git:github.com/iskradevs/iskra-integrations@d84dabfca1c4b099720c2ef5fc93798eb419d0a1`. For a configuration-only setup, merge [pi/models.json](pi/models.json) into `~/.pi/agent/models.json` instead of installing the package. Remove `providers.iskra` to undo that setup.
 
 ## Ask Iskra from the terminal
 
