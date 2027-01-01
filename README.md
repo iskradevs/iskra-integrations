@@ -2,11 +2,12 @@
 
 [По-русски](README.ru.md) · [API keys](https://iskrabot.ru/help/api-keys/) · [Report a problem](https://github.com/iskradevs/iskra-integrations/issues)
 
-Use Iskra (Искра) in two ways. Pick an Iskra model in **Crush, OpenCode or Pi** to edit files and run tests with the client's tools. For a **second review** in an MCP client, send an approved patch to the Iskra agent.
+Pick an Iskra model in **Crush, OpenCode or Pi** to edit files and run tests with the client's tools. Ask the Iskra agent for a second opinion from the [terminal](#ask-iskra-from-the-terminal) or over MCP.
 
 | Task | Secret environment variable | Key permissions |
 | --- | --- | --- |
 | Coding client | `ISKRA_API_KEY` | `chat:run` and `llm:raw` |
+| Terminal review | `ISKRA_REVIEW_KEY` | `chat:run` |
 | Review over MCP | `ISKRA_MCP_KEY` | `chat:run` for the example below |
 
 Create separate keys in [profile settings](https://cloud.iskrabot.ru/settings/api-keys). Use your secret manager to supply just the relevant variable to each client. Review any local execution permissions. A child process may inherit environment variables. Keep keys out of project files, command history and issues. Revoke a key in Iskra settings to cut off future requests.
@@ -42,6 +43,30 @@ pi --model iskra/iskra-llm-balanced
 ```
 
 To remove, run `pi remove git:github.com/iskradevs/iskra-integrations@v0.1.0`. For a configuration-only setup, merge [pi/models.json](pi/models.json) into `~/.pi/agent/models.json` instead of installing the package. Remove `providers.iskra` to undo that setup.
+
+## Ask Iskra from the terminal
+
+Keep your current model in OpenCode, Pi or Crush. For a second opinion, run `iskra-review` yourself in a separate trusted terminal. This is a standalone command. It adds no client tools or slash commands.
+
+Install with Node.js 22+ on macOS or Linux. From a trusted clone of this repository, with `$HOME/.local/bin` on your `PATH`, run
+
+```sh
+npm install --global --prefix "$HOME/.local" --ignore-scripts --install-links .
+iskra-review --help
+```
+
+Create a personal key with only `chat:run`. Supply `ISKRA_REVIEW_KEY` to the review command through your secret manager. Keep it out of the coding client's environment. From the project you are working on, choose a question or a patch.
+
+```sh
+printf '%s\n' 'When should I invalidate this cache?' | iskra-review
+git diff --no-color --no-ext-diff --no-textconv -- src/cache.ts | iskra-review
+```
+
+The command reads up to 64 KiB of UTF-8 on standard input. It rejects invalid text, terminal controls and invisible formatting characters. Check the full preview for secrets. Type the four digits shown after the preview and press Enter to send the displayed message to `iskra-agent` on `cloud.iskrabot.ru`. Press Enter alone to cancel. A controlling terminal is required.
+
+Each approval starts a separate conversation, can cost MT and stores the message and reply indefinitely under **Chats → ⋯ → API requests**. The agent can use server resources within its permissions. The CLI only sends the displayed instruction and your input. It prints the answer and never applies changes or continues the conversation. After four minutes or a connection failure, check the history before trying again. A new invocation can incur another charge.
+
+**Optional usage estimate.** One key is enough. Separate keys named `iskra-review-opencode`, `iskra-review-pi`, `iskra-review-crush` or `iskra-review-cli` can help distinguish workflows. Names are voluntary, and reusing a key across clients makes this estimate less reliable. The CLI collects no telemetry. These labels say nothing about direct model usage.
 
 ## Second review with MCP
 
@@ -88,7 +113,7 @@ Crush and Pi use a 32,768-token window including up to 4,096 output tokens. All 
 
 ## Verification
 
-Run `npm test` with Node.js 22+ at the repo root. The configuration tests use no network or credentials.
+Run `npm test` at the repo root with Node.js 22+ and Python 3.9+ on macOS or Linux. The CLI tests use a pseudo-terminal, a fake key and a stubbed network. To run only the configuration tests, use `node --test test/integrations.test.mjs`.
 
 For a live coding check, copy [test/fixture](test/fixture) to an empty directory outside this checkout. `python3 -B test_calc.py` should fail initially. Ask the client to fix only the operator in `calc.py` and run that command again. Verify `ADD_TEST_OK`, the single change to `return a + b`, and unchanged `keep.txt` and `test_calc.py`.
 
